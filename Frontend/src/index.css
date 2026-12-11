@@ -1,111 +1,443 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
+  color: #171717;
+  background: #f4f3ef;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --paper: #f4f3ef;
+  --ink: #171717;
+  --red: #e53922;
+  --muted: #777771;
+  --line: #c9c8c2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
+}
+
+::selection {
+  background: var(--red);
+  color: white;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+#root {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 70px 48px 40px;
 }
+
+/* TOP EDITORIAL LABEL */
+
+#root::before {
+  content: "SYSTEM / 001 — PERSONAL WORKSPACE";
+  display: block;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border-bottom: 6px solid var(--ink);
+  padding-bottom: 18px;
+  margin-bottom: 35px;
+}
+
+/* MAIN HEADING */
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+  max-width: 750px;
+  margin: 0 0 30px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+h1::after {
+  content: ".";
+  color: var(--red);
 }
+
+/* PARAGRAPHS */
+
 p {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* INPUTS */
+
+input:not([type="checkbox"]) {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  color: var(--ink);
+  padding: 18px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  margin: 8px 0 16px;
+  transition: border-color 0.15s;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:not([type="checkbox"]):focus {
+  border-color: var(--red);
+  outline: 1px solid var(--red);
+}
+
+/* BUTTONS */
+
+button {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 15px 24px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+button:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* LOGOUT */
+
+h1 + button {
+  background: transparent;
+  color: var(--ink);
+  margin-bottom: 35px;
+  padding: 10px 16px;
+}
+
+h1 + button::after {
+  content: " ↗";
+}
+
+h1 + button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ADD TASK SECTION */
+
+#root > div:has(> h1) > div:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#root > div:has(> h1) > div:first-of-type > div {
+  flex: 1;
+}
+
+#root > div:has(> h1) > div:first-of-type input {
   margin: 0;
+  flex: 1;
+  min-width: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+#root > div:has(> h1) > div:first-of-type button {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  min-height: 56px;
+  white-space: nowrap;
 }
 
-code {
+#root > div:has(> h1) > div:first-of-type button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* SEPARATORS */
+
+hr {
+  border: 0;
+  height: 3px;
+  background: var(--ink);
+  margin: 36px 0 24px;
+}
+
+/* TASK LIST */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: task-index;
+}
+
+ul::before {
+  content: "INDEX / TASK DESCRIPTION";
+  display: block;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 0 0 18px;
+}
+
+li {
+  counter-increment: task-index;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+  transition: background 0.15s;
+}
+
+li::before {
+  content: counter(task-index, decimal-leading-zero);
+  font-family: 'Space Grotesk', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  min-width: 22px;
+}
+
+li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+li:hover {
+  background: #eae9e3;
+}
+
+/* CHECKBOX */
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+}
+
+input[type="checkbox"]:checked {
+  background: var(--ink);
+}
+
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: var(--paper);
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  font-weight: 700;
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* COMPLETED TASK */
+
+li:has(input[type="checkbox"]:checked) {
+  color: #8a8983;
+}
+
+li:has(input[type="checkbox"]:checked)::before {
+  color: var(--red);
+}
+
+/* UPDATE / DELETE BUTTONS */
+
+li button {
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  padding: 7px 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+li button:first-of-type {
+  margin-left: auto;
+}
+
+li button:hover {
+  color: var(--red);
+  background: transparent;
+  border-color: var(--red);
+}
+
+li button:last-child {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+li button:last-child:hover {
+  color: white;
+  background: var(--red);
+}
+
+/* INLINE EDITING */
+
+li input[type="text"] {
+  width: auto;
+  min-width: 100px;
+  flex: 1;
+  padding: 12px;
+  margin: 0;
+  font-size: 16px;
+  background: #ffffff;
+}
+
+/* TASK STATISTICS */
+
+hr ~ p {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 15px 40px 15px 0;
+}
+
+hr ~ p:last-child {
+  color: var(--red);
+}
+
+/* SIGNUP AND SIGNIN */
+
+#root:not(:has(h1)) {
+  max-width: 580px;
+  padding-top: 100px;
+}
+
+#root:not(:has(h1))::before {
+  content: "TASK MANAGER / ACCOUNT ACCESS";
+  font-size: 13px;
+  border-bottom-width: 6px;
+  margin-bottom: 40px;
+}
+
+#root:not(:has(h1)) button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+#root:not(:has(h1)) button:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* FOOTER */
+
+#root::after {
+  content: "TASK MANAGEMENT © 2026";
+  display: block;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--muted);
+  border-top: 1px solid var(--ink);
+  padding-top: 20px;
+  margin-top: 60px;
+}
+
+/* LINKS */
+
+a {
+  color: var(--red);
+  text-underline-offset: 4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  #root {
+    padding: 35px 22px;
+  }
+
+  #root:not(:has(h1)) {
+    padding-top: 45px;
+  }
+
+  h1 {
+    font-size: 52px;
+    letter-spacing: -4px;
+  }
+
+  li {
+    gap: 10px;
+    font-size: 15px;
+    padding: 20px 0;
+  }
+
+  li button {
+    font-size: 10px;
+  }
+
+  button {
+    padding: 14px;
+  }
+
+  #root::before {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  hr ~ p {
+    font-size: 18px;
+    margin-right: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
